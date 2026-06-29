@@ -6,7 +6,7 @@ select
     o.customer_id,
 
     o.order_status,
-    cast(o.order_purchase_timestamp as date) as order_date,
+    o.order_purchase_timestamp::date as order_date,
     o.order_purchase_timestamp,
     o.order_approved_at,
     o.order_delivered_carrier_date,

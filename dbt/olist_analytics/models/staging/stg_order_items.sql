@@ -3,8 +3,8 @@ select
     order_item_id,
     product_id,
     seller_id,
-    cast(shipping_limit_date as timestamp) as shipping_limit_date,
-    cast(price as numeric(12, 2)) as price,
-    cast(freight_value as numeric(12, 2)) as freight_value,
+    shipping_limit_date::timestamp as shipping_limit_date,
+    price::numeric(12, 2) as price,
+    freight_value::numeric(12, 2) as freight_value,
     _ingested_at
 from {{ source('raw', 'raw_order_items') }}

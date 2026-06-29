@@ -70,3 +70,24 @@ models:
       - name: gross_item_value
         tests:
           - not_null
+  - name: fct_orders
+    description: Order-level fact table enriched with payment and review aggregates.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: order_status
+        tests:
+          - not_null
+      - name: total_payment_value
+        description: Total payment value for the order. Nullable for orders without payment records.
+      - name: avg_review_score
+        description: Average review score for the order. Nullable for orders without reviews.
