@@ -1,6 +1,7 @@
 from sqlalchemy import create_engine, text
 from ingestion.config import get_postgres_uri
 
+
 def main() -> None:
     engine = create_engine(get_postgres_uri())
 
