@@ -6,3 +6,4 @@ data/raw_csv/*.csv
 logs/
 target/
 dbt_packages/
+.user.yml

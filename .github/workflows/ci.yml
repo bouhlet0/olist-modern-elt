@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python-and-dbt-checks:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: olist
+          POSTGRES_PASSWORD: olist
+          POSTGRES_DB: olist_dw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U olist -d olist_dw"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python
+        run: uv python install 3.11
+
+      - name: Install dependencies
+        run: uv sync --all-extras --dev
+
+      - name: Run ruff
+        run: uv run ruff check .
+
+      - name: Check dbt project parses
+        run: uv run dbt parse --project-dir dbt/olist_analytics --profiles-dir dbt/profiles
+
+      - name: Compile dbt project
+        run: uv run dbt compile --project-dir dbt/olist_analytics --profiles-dir dbt/profiles

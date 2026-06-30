@@ -1,0 +1,12 @@
+olist_analytics:
+  target: ci
+  outputs:
+    ci:
+      type: postgres
+      host: localhost
+      user: olist
+      password: olist
+      port: 5432
+      dbname: olist_dw
+      schema: analytics
+      threads: 4
