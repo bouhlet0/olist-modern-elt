@@ -141,6 +141,16 @@ Current marts:
 | `fct_order_items` | Fact | one row per order item |
 | `fct_orders` | Fact | one row per order |
 
+## Dashboard exports
+
+The Metabase dashboard is organized into three tabs:
+
+| Dashboard tab | Purpose | Export |
+| --- | --- | --- |
+| Overview | Executive KPIs and monthly revenue trend | `docs/dashboard/Metabase - Olist E-Commerce Overview.pdf` |
+| Breakdowns | Product, geography, payment, review, and delivery breakdowns/graphs | `docs/dashboard/Metabase - Olist E-Commerce Breakdown.pdf` |
+| Data Checks | Coverage checks and known data caveats | `docs/dashboard/Metabase - Olist E-Commerce Data Check.pdf` |
+
 ## Setup
 
 ### 1. Install dependencies
@@ -295,8 +305,6 @@ These cases are preserved rather than silently removed.
 
 ## Next steps
 
-- Add BI dashboard.
 - Add Airflow orchestration.
 - Add Soda or Great Expectations checks.
-- Add GitHub Actions CI.
 - Add screenshots and diagrams.
