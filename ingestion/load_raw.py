@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse
 
 import pandas as pd
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 
 from ingestion.config import POSTGRES_SCHEMA_RAW, get_postgres_uri
 
@@ -38,15 +38,33 @@ def load_csv_to_postgres(filename: str, table_name: str) -> None:
 
     engine = create_engine(get_postgres_uri())
 
-    df.to_sql(
-        name=table_name,
-        con=engine,
-        schema=POSTGRES_SCHEMA_RAW,
-        if_exists="replace",
-        index=False,
-        chunksize=50_000,
-        method="multi",
-    )
+    table_exists = inspect(engine).has_table(table_name, schema=POSTGRES_SCHEMA_RAW)
+
+    if table_exists:
+        with engine.begin() as connection:
+            connection.execute(
+                text(f'TRUNCATE TABLE "{POSTGRES_SCHEMA_RAW}"."{table_name}"')
+            )
+
+        df.to_sql(
+            table_name,
+            engine,
+            schema=POSTGRES_SCHEMA_RAW,
+            if_exists="append",
+            index=False,
+            chunksize=50_000,
+            method="multi",
+        )
+    else:
+        df.to_sql(
+            table_name,
+            engine,
+            schema=POSTGRES_SCHEMA_RAW,
+            if_exists="fail",
+            index=False,
+            chunksize=50_000,
+            method="multi",
+        )
 
     print(f"Loaded {filename} into {POSTGRES_SCHEMA_RAW}.{table_name}: {len(df)} rows")
 
