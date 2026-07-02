@@ -6,6 +6,7 @@
 [![dbt](https://img.shields.io/badge/dbt-Core-orange.svg?style=flat&logo=dbt&logoColor=white)](https://docs.getdbt.com/)
 [![Docker Compose](https://img.shields.io/badge/Docker%20Compose-local-blue.svg?style=flat&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 [![pandas](https://img.shields.io/badge/pandas-CSV%20ingestion-150458.svg?style=flat&logo=pandas&logoColor=white)](https://pandas.pydata.org/docs/)
+[![Metabase](https://img.shields.io/badge/Metabase-BI%20dashboard-509EE3.svg?style=flat&logo=metabase&logoColor=white)](https://www.metabase.com/docs/)
 [![Data Quality](https://img.shields.io/badge/dbt%20tests-59%20passing-brightgreen.svg?style=flat)](https://docs.getdbt.com/docs/build/data-tests)
 [![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat)](./LICENSE)
 
@@ -36,6 +37,7 @@ Implemented:
 - dbt intermediate layer with 2 views;
 - dbt marts layer with 5 tables;
 - 59 passing dbt tests.
+- Metabase dashboard with Overview, Breakdowns, and Data Checks tabs.
 
 Planned:
 
@@ -150,6 +152,14 @@ The Metabase dashboard is organized into three tabs:
 | Overview | Executive KPIs and monthly revenue trend | `docs/dashboard/Metabase - Olist E-Commerce Overview.pdf` |
 | Breakdowns | Product, geography, payment, review, and delivery breakdowns/graphs | `docs/dashboard/Metabase - Olist E-Commerce Breakdown.pdf` |
 | Data Checks | Coverage checks and known data caveats | `docs/dashboard/Metabase - Olist E-Commerce Data Check.pdf` |
+
+The dashboard uses only business-facing mart tables:
+
+- `marts.fct_orders`
+- `marts.fct_order_items`
+- `marts.dim_customers`
+- `marts.dim_products`
+- `marts.dim_sellers`
 
 ## Setup
 
