@@ -3,10 +3,10 @@ olist_analytics:
   outputs:
     ci:
       type: postgres
-      host: localhost
-      user: olist
-      password: olist
-      port: 5432
-      dbname: olist_dw
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      user: "{{ env_var('POSTGRES_USER', 'olist') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'olist') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'olist_dw') }}"
       schema: analytics
       threads: 4

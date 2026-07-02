@@ -7,3 +7,5 @@ logs/
 target/
 dbt_packages/
 .user.yml
+airflow/logs/
+airflow/config/
